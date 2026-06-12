@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RFEC - Evento de Tecnologia</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0066cc;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        button {
+            background: #0066cc;
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #0052a3;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+
+        ul, ol {
+            padding-left: 25px;
+        }
+
+        .ranking {
+            background: #eef5ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🚀 Recife Frontend Community Event</h1>
+
+    <p>Clique no botão para gerar o relatório completo do evento.</p>
+
+    <button onclick="gerarRelatorio()">
+        Gerar Relatório
+    </button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function gerarRelatorio() {
+
+    const palestras = [
+        { nome: "React", participantes: 80 },
+        { nome: "Angular", participantes: 45 },
+        { nome: "Vue", participantes: 30 },
+        { nome: "IA para Devs", participantes: 120 },
+        { nome: "Carreira em Tecnologia", participantes: 95 },
+        { nome: "UX/UI Design", participantes: 55 },
+        { nome: "Backend com Java", participantes: 110 }
+    ];
+
+    let total = 0;
+    let maisPopular = palestras[0];
+    let menosPopular = palestras[0];
+    let acima90 = 0;
+
+    let listaPalestras = "<ul>";
+
+    for (let palestra of palestras) {
+
+        listaPalestras += `
+            <li>${palestra.nome} - ${palestra.participantes} participantes</li>
+        `;
+
+        total += palestra.participantes;
+
+        if (palestra.participantes > maisPopular.participantes) {
+            maisPopular = palestra;
+        }
+
+        if (palestra.participantes < menosPopular.participantes) {
+            menosPopular = palestra;
+        }
+
+        if (palestra.participantes > 90) {
+            acima90++;
+        }
+    }
+
+    listaPalestras += "</ul>";
+
+    const media = total / palestras.length;
+
+    // Criando ranking
+    const ranking = [...palestras].sort(
+        (a, b) => b.participantes - a.participantes
+    );
+
+    let rankingHTML = "<ol>";
+
+    ranking.forEach(palestra => {
+        rankingHTML += `
+            <li>
+                ${palestra.nome}
+                - ${palestra.participantes} participantes
+            </li>
+        `;
+    });
+
+    rankingHTML += "</ol>";
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>📋 Palestras do Evento</h2>
+        ${listaPalestras}
+
+        <h2>📊 Estatísticas Gerais</h2>
+
+        <p><strong>Total de participantes:</strong> ${total}</p>
+
+        <p><strong>Média de participantes por palestra:</strong>
+        ${media.toFixed(2)}</p>
+
+        <p><strong>Palestra mais popular:</strong>
+        ${maisPopular.nome}
+        (${maisPopular.participantes} participantes)</p>
+
+        <p><strong>Palestra menos popular:</strong>
+        ${menosPopular.nome}
+        (${menosPopular.participantes} participantes)</p>
+
+        <p><strong>Palestras com mais de 90 participantes:</strong>
+        ${acima90}</p>
+
+        <div class="ranking">
+            <h2>🏆 Ranking de Popularidade</h2>
+            ${rankingHTML}
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>

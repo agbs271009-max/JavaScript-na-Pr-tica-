@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Municipal - Empréstimos</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5dc;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #8B4513;
+        }
+
+        button {
+            background-color: #8B4513;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #A0522D;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📚 Biblioteca Municipal</h1>
+    <p>Clique no botão para gerar o relatório de empréstimos.</p>
+
+    <button onclick="gerarRelatorio()">Gerar Relatório</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function gerarRelatorio() {
+
+    const categorias = [
+        { nome: "Programação", emprestimos: 12 },
+        { nome: "Matemática", emprestimos: 8 },
+        { nome: "Ficção", emprestimos: 15 },
+        { nome: "História", emprestimos: 10 },
+        { nome: "Biografia", emprestimos: 5 },
+        { nome: "Ciências", emprestimos: 11 },
+        { nome: "Tecnologia", emprestimos: 14 }
+    ];
+
+    let totalEmprestimos = 0;
+    let maisProcurada = categorias[0];
+    let menosProcurada = categorias[0];
+    let acima10 = 0;
+
+    let listaCategorias = "<ul>";
+
+    for (let categoria of categorias) {
+
+        listaCategorias += `
+            <li>${categoria.nome}: ${categoria.emprestimos} empréstimos</li>
+        `;
+
+        totalEmprestimos += categoria.emprestimos;
+
+        if (categoria.emprestimos > maisProcurada.emprestimos) {
+            maisProcurada = categoria;
+        }
+
+        if (categoria.emprestimos < menosProcurada.emprestimos) {
+            menosProcurada = categoria;
+        }
+
+        if (categoria.emprestimos > 10) {
+            acima10++;
+        }
+    }
+
+    const media = totalEmprestimos / categorias.length;
+
+    listaCategorias += "</ul>";
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>📋 Empréstimos por Categoria</h2>
+        ${listaCategorias}
+
+        <h2>📊 Relatório da Biblioteca</h2>
+
+        <p><strong>Total de livros emprestados:</strong> ${totalEmprestimos}</p>
+
+        <p><strong>Categoria mais procurada:</strong>
+        ${maisProcurada.nome} (${maisProcurada.emprestimos} empréstimos)</p>
+
+        <p><strong>Categoria menos procurada:</strong>
+        ${menosProcurada.nome} (${menosProcurada.emprestimos} empréstimos)</p>
+
+        <p><strong>Média de empréstimos por categoria:</strong>
+        ${media.toFixed(2)}</p>
+
+        <p><strong>Categorias com mais de 10 empréstimos:</strong>
+        ${acima10}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

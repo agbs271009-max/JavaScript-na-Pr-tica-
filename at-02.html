@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campeonato Brasileiro - Estatísticas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            max-width: 700px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #006400;
+        }
+
+        button {
+            background-color: #006400;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #008000;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>⚽ Campeonato Brasileiro</h1>
+        <p>Clique no botão para visualizar as estatísticas da rodada.</p>
+
+        <button onclick="analisarRodada()">Analisar Rodada</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function analisarRodada() {
+
+            const times = [
+                { nome: "Sport", gols: 3 },
+                { nome: "Náutico", gols: 1 },
+                { nome: "Santa Cruz", gols: 2 },
+                { nome: "Ceará", gols: 4 },
+                { nome: "Fortaleza", gols: 2 },
+                { nome: "Bahia", gols: 5 },
+                { nome: "Vitória", gols: 1 },
+                { nome: "CRB", gols: 3 }
+            ];
+
+            let totalGols = 0;
+            let maior = times[0];
+            let menor = times[0];
+            let maisDeDois = [];
+
+            for (let time of times) {
+                totalGols += time.gols;
+
+                if (time.gols > maior.gols) {
+                    maior = time;
+                }
+
+                if (time.gols < menor.gols) {
+                    menor = time;
+                }
+
+                if (time.gols > 2) {
+                    maisDeDois.push(time.nome);
+                }
+            }
+
+            const media = totalGols / times.length;
+
+            document.getElementById("resultado").innerHTML = `
+                <h2>Resultados da Rodada</h2>
+                <p><strong>Total de gols:</strong> ${totalGols}</p>
+                <p><strong>Média de gols por equipe:</strong> ${media.toFixed(2)}</p>
+                <p><strong>Time que marcou mais gols:</strong> ${maior.nome} (${maior.gols} gols)</p>
+                <p><strong>Time que marcou menos gols:</strong> ${menor.nome} (${menor.gols} gol)</p>
+                <p><strong>Equipes que fizeram mais de 2 gols:</strong> ${maisDeDois.join(", ")}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

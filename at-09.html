@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cinema - Relatório de Público</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #8e44ad;
+        }
+
+        button {
+            background-color: #8e44ad;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #9b59b6;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎬 Cinema - Relatório de Público</h1>
+    <p>Clique no botão para visualizar os dados de público.</p>
+
+    <button onclick="gerarRelatorio()">Gerar Relatório</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function gerarRelatorio() {
+
+    const filmes = [
+        { nome: "Vingadores", ingressos: 150 },
+        { nome: "Avatar", ingressos: 120 },
+        { nome: "Jurassic World", ingressos: 90 },
+        { nome: "Minecraft", ingressos: 180 },
+        { nome: "Superman", ingressos: 140 },
+        { nome: "Missão Impossível", ingressos: 110 }
+    ];
+
+    let totalIngressos = 0;
+    let maisAssistido = filmes[0];
+    let menosAssistido = filmes[0];
+    let acima130 = 0;
+
+    let listaFilmes = "<ul>";
+
+    for (let filme of filmes) {
+
+        listaFilmes += `
+            <li>${filme.nome} - ${filme.ingressos} ingressos vendidos</li>
+        `;
+
+        totalIngressos += filme.ingressos;
+
+        if (filme.ingressos > maisAssistido.ingressos) {
+            maisAssistido = filme;
+        }
+
+        if (filme.ingressos < menosAssistido.ingressos) {
+            menosAssistido = filme;
+        }
+
+        if (filme.ingressos > 130) {
+            acima130++;
+        }
+    }
+
+    const media = totalIngressos / filmes.length;
+
+    listaFilmes += "</ul>";
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>🎥 Filmes em Cartaz</h2>
+        ${listaFilmes}
+
+        <h2>📊 Relatório de Público</h2>
+
+        <p><strong>Total de ingressos vendidos:</strong>
+        ${totalIngressos}</p>
+
+        <p><strong>Filme mais assistido:</strong>
+        ${maisAssistido.nome} (${maisAssistido.ingressos} ingressos)</p>
+
+        <p><strong>Filme menos assistido:</strong>
+        ${menosAssistido.nome} (${menosAssistido.ingressos} ingressos)</p>
+
+        <p><strong>Média de público por filme:</strong>
+        ${media.toFixed(2)}</p>
+
+        <p><strong>Filmes com mais de 130 espectadores:</strong>
+        ${acima130}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feira de Tecnologia</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+        }
+
+        button {
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #34495e;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🤖 Feira de Tecnologia</h1>
+    <p>Clique no botão para visualizar as estatísticas das palestras.</p>
+
+    <button onclick="gerarRelatorio()">Gerar Relatório</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function gerarRelatorio() {
+
+    const palestras = [
+        { nome: "IA Generativa", inscritos: 120 },
+        { nome: "Java Moderno", inscritos: 85 },
+        { nome: "React Avançado", inscritos: 95 },
+        { nome: "Cibersegurança", inscritos: 60 },
+        { nome: "Cloud Computing", inscritos: 140 },
+        { nome: "Desenvolvimento Mobile", inscritos: 75 }
+    ];
+
+    let totalInscritos = 0;
+    let maisInscritos = palestras[0];
+    let menosInscritos = palestras[0];
+    let acima100 = 0;
+
+    let listaPalestras = "<ul>";
+
+    for (let palestra of palestras) {
+
+        listaPalestras += `
+            <li>${palestra.nome} - ${palestra.inscritos} inscritos</li>
+        `;
+
+        totalInscritos += palestra.inscritos;
+
+        if (palestra.inscritos > maisInscritos.inscritos) {
+            maisInscritos = palestra;
+        }
+
+        if (palestra.inscritos < menosInscritos.inscritos) {
+            menosInscritos = palestra;
+        }
+
+        if (palestra.inscritos > 100) {
+            acima100++;
+        }
+    }
+
+    const media = totalInscritos / palestras.length;
+
+    listaPalestras += "</ul>";
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>📋 Palestras Inscritas</h2>
+        ${listaPalestras}
+
+        <h2>📊 Estatísticas do Evento</h2>
+
+        <p><strong>Total de inscritos:</strong> ${totalInscritos}</p>
+
+        <p><strong>Média de participantes por palestra:</strong>
+        ${media.toFixed(2)}</p>
+
+        <p><strong>Palestra com mais inscritos:</strong>
+        ${maisInscritos.nome} (${maisInscritos.inscritos} inscritos)</p>
+
+        <p><strong>Palestra com menos inscritos:</strong>
+        ${menosInscritos.nome} (${menosInscritos.inscritos} inscritos)</p>
+
+        <p><strong>Palestras com mais de 100 participantes:</strong>
+        ${acima100}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

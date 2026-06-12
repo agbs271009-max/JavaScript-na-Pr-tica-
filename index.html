@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operação Lava Jato</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 20px;
+            max-width: 700px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #003366;
+        }
+
+        p {
+            font-size: 18px;
+        }
+
+        button {
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #0055aa;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🚔 Operação Lava Jato</h1>
+        <p>Clique no botão para analisar os valores recuperados.</p>
+
+        <button onclick="analisarApreensoes()">Analisar</button>
+
+        <div id="resultado"></div>
+    </div>
+
+    <script>
+        function analisarApreensoes() {
+            const apreensoes = [125000, 87500, 230000, 56000, 145000, 78000, 310000, 95500];
+
+            let total = 0;
+            let acima100mil = 0;
+
+            for (let valor of apreensoes) {
+                total += valor;
+
+                if (valor > 100000) {
+                    acima100mil++;
+                }
+            }
+
+            const media = total / apreensoes.length;
+            const maior = Math.max(...apreensoes);
+            const menor = Math.min(...apreensoes);
+
+            document.getElementById("resultado").innerHTML = `
+                <h2>Resultado da Operação</h2>
+                <p><strong>Valor Total Recuperado:</strong> R$ ${total.toLocaleString('pt-BR')}</p>
+                <p><strong>Média das Apreensões:</strong> R$ ${media.toLocaleString('pt-BR', {minimumFractionDigits: 2})}</p>
+                <p><strong>Maior Apreensão:</strong> R$ ${maior.toLocaleString('pt-BR')}</p>
+                <p><strong>Menor Apreensão:</strong> R$ ${menor.toLocaleString('pt-BR')}</p>
+                <p><strong>Apreensões acima de R$ 100.000:</strong> ${acima100mil}</p>
+            `;
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agência de Turismo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef7ff;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0077b6;
+        }
+
+        button {
+            background-color: #0077b6;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #005f8c;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🌎 Agência de Turismo</h1>
+    <p>Clique no botão para visualizar os pacotes e as estatísticas.</p>
+
+    <button onclick="analisarPacotes()">Gerar Relatório</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function analisarPacotes() {
+
+    const pacotes = [
+        { destino: "Recife", dias: 5, valor: 1500 },
+        { destino: "Gramado", dias: 7, valor: 3200 },
+        { destino: "Salvador", dias: 4, valor: 1800 },
+        { destino: "Rio de Janeiro", dias: 6, valor: 2500 },
+        { destino: "Porto Seguro", dias: 5, valor: 2100 },
+        { destino: "Fernando de Noronha", dias: 4, valor: 4500 }
+    ];
+
+    let total = 0;
+    let maisCaro = pacotes[0];
+    let maisBarato = pacotes[0];
+    let acima2000 = [];
+    let duracao5Dias = 0;
+
+    let listaDestinos = "<ul>";
+
+    for (let pacote of pacotes) {
+
+        listaDestinos += `
+            <li>
+                ${pacote.destino} - ${pacote.dias} dias - 
+                R$ ${pacote.valor.toLocaleString("pt-BR")}
+            </li>
+        `;
+
+        total += pacote.valor;
+
+        if (pacote.valor > maisCaro.valor) {
+            maisCaro = pacote;
+        }
+
+        if (pacote.valor < maisBarato.valor) {
+            maisBarato = pacote;
+        }
+
+        if (pacote.valor > 2000) {
+            acima2000.push(pacote.destino);
+        }
+
+        if (pacote.dias >= 5) {
+            duracao5Dias++;
+        }
+    }
+
+    listaDestinos += "</ul>";
+
+    const media = total / pacotes.length;
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>📋 Destinos Cadastrados</h2>
+        ${listaDestinos}
+
+        <h2>📊 Relatório</h2>
+
+        <p><strong>Quantidade de pacotes:</strong> ${pacotes.length}</p>
+
+        <p><strong>Valor total dos pacotes:</strong>
+        R$ ${total.toLocaleString("pt-BR")}</p>
+
+        <p><strong>Valor médio dos pacotes:</strong>
+        R$ ${media.toFixed(2)}</p>
+
+        <p><strong>Destino mais caro:</strong>
+        ${maisCaro.destino} (R$ ${maisCaro.valor.toLocaleString("pt-BR")})</p>
+
+        <p><strong>Destino mais barato:</strong>
+        ${maisBarato.destino} (R$ ${maisBarato.valor.toLocaleString("pt-BR")})</p>
+
+        <p><strong>Destinos acima de R$ 2.000:</strong>
+        ${acima2000.join(", ")}</p>
+
+        <p><strong>Destinos com duração igual ou superior a 5 dias:</strong>
+        ${duracao5Dias}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

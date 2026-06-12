@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Municipal - Controle de Atendimentos</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f8fb;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #0066cc;
+        }
+
+        button {
+            background-color: #0066cc;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004c99;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏥 Hospital Municipal - Controle de Atendimentos</h1>
+    <p>Clique no botão para analisar os tempos de espera.</p>
+
+    <button onclick="analisarAtendimentos()">Analisar</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function analisarAtendimentos() {
+
+    const tempos = [15, 22, 10, 35, 18, 27, 12, 40, 16, 25];
+
+    let soma = 0;
+    let maior = tempos[0];
+    let menor = tempos[0];
+    let acima20 = 0;
+
+    for (let tempo of tempos) {
+        soma += tempo;
+
+        if (tempo > maior) {
+            maior = tempo;
+        }
+
+        if (tempo < menor) {
+            menor = tempo;
+        }
+
+        if (tempo > 20) {
+            acima20++;
+        }
+    }
+
+    const media = soma / tempos.length;
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>📊 Relatório de Atendimento</h2>
+        <p><strong>Tempo médio de espera:</strong> ${media.toFixed(1)} minutos</p>
+        <p><strong>Maior tempo registrado:</strong> ${maior} minutos</p>
+        <p><strong>Menor tempo registrado:</strong> ${menor} minutos</p>
+        <p><strong>Pacientes que aguardaram mais de 20 minutos:</strong> ${acima20}</p>
+    `;
+}
+</script>
+
+</body>
+</html>

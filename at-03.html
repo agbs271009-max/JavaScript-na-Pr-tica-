@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja de Games - Relatório de Vendas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f2f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #4b0082;
+        }
+
+        button {
+            background-color: #4b0082;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #5f1ab2;
+        }
+
+        #resultado {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎮 Loja de Games - Relatório de Vendas</h1>
+    <p>Clique no botão para gerar o relatório.</p>
+
+    <button onclick="gerarRelatorio()">Gerar Relatório</button>
+
+    <div id="resultado"></div>
+</div>
+
+<script>
+function gerarRelatorio() {
+
+    const jogos = [
+        { nome: "FIFA 27", preco: 350 },
+        { nome: "GTA VI", preco: 420 },
+        { nome: "Minecraft", preco: 120 },
+        { nome: "EA FC 27", preco: 380 },
+        { nome: "Call of Duty", preco: 310 },
+        { nome: "Red Dead Redemption 2", preco: 280 },
+        { nome: "The Witcher 4", preco: 450 }
+    ];
+
+    let faturamentoTotal = 0;
+    let maisCaro = jogos[0];
+    let maisBarato = jogos[0];
+    let acima300 = 0;
+
+    for (let jogo of jogos) {
+        faturamentoTotal += jogo.preco;
+
+        if (jogo.preco > maisCaro.preco) {
+            maisCaro = jogo;
+        }
+
+        if (jogo.preco < maisBarato.preco) {
+            maisBarato = jogo;
+        }
+
+        if (jogo.preco > 300) {
+            acima300++;
+        }
+    }
+
+    const media = faturamentoTotal / jogos.length;
+
+    document.getElementById("resultado").innerHTML = `
+        <h2>📊 Relatório de Vendas</h2>
+        <p><strong>Faturamento Total:</strong> R$ ${faturamentoTotal.toFixed(2)}</p>
+        <p><strong>Valor Médio dos Jogos:</strong> R$ ${media.toFixed(2)}</p>
+        <p><strong>Jogo Mais Caro:</strong> ${maisCaro.nome} (R$ ${maisCaro.preco})</p>
+        <p><strong>Jogo Mais Barato:</strong> ${maisBarato.nome} (R$ ${maisBarato.preco})</p>
+        <p><strong>Jogos vendidos por mais de R$ 300:</strong> ${acima300}</p>
+    `;
+}
+</script>
+
+</body>
+</html>
